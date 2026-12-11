@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="ARM TRAINING: rotina de fortalecimento e acompanhamento de exercícios.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ARM TRAINING</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#111;border-bottom:1px solid #292929}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px}.logo span{color:#ed303b}
+.subtitle{font-size:11px;color:#888;margin-top:5px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px;background:#101010;position:sticky;top:0;z-index:5}
+nav button{flex:0 0 53px;height:43px;background:#222;color:#aaa;border:0;border-radius:9px;font-weight:bold}
+nav button.active{background:#e52e3b;color:white}
+main{padding:18px;max-width:650px;margin:auto}.day-title{font-size:23px;margin:10px 0 5px}
+.description{font-size:13px;color:#888;margin-bottom:20px}
+.card{background:#161616;border:1px solid #292929;border-radius:13px;padding:16px;margin-bottom:13px}
+.card h3{margin:0 0 12px;font-size:17px}.info{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.info div{background:#222;border-radius:8px;padding:10px}small{color:#999;font-size:11px;display:block;margin-bottom:5px}
+strong{font-size:14px}.video{display:block;text-align:center;background:#e52e3b;color:white;text-decoration:none;padding:13px;border-radius:8px;margin-top:13px;font-size:13px;font-weight:bold}
+.rest{background:#171717;border:1px solid #292929;padding:25px 18px;border-radius:14px;text-align:center;line-height:1.6;color:#bbb}
+.emoji{font-size:42px}.notice{background:#201919;border-left:3px solid #e52e3b;border-radius:7px;padding:13px;font-size:12px;line-height:1.6;color:#ccc;margin-top:25px}
+footer{text-align:center;color:#555;font-size:11px;padding:25px}
+.install{display:none;margin:14px 18px 0;background:#202020;color:white;border:1px solid #e52e3b;padding:12px;border-radius:9px;width:calc(100% - 36px);font-weight:bold}
+</style>
+</head>
+<body>
+<header><div class="logo">ARM <span>TRAINING</span></div><div class="subtitle">SEU PROGRAMA DE FORTALECIMENTO</div></header>
+<button class="install" id="installBtn">＋ INSTALAR ARM TRAINING</button>
+<nav id="menu">
+<button class="active" onclick="showDay(1,this)">D1</button><button onclick="showDay(2,this)">D2</button>
+<button onclick="showDay(3,this)">D3</button><button onclick="showDay(4,this)">D4</button>
+<button onclick="showDay(5,this)">D5</button><button onclick="showDay(6,this)">D6</button>
+<button onclick="showDay(7,this)">D7</button>
+</nav>
+<main><div id="content"></div>
+<div class="notice"><b>ATENÇÃO</b><br>Rotina ilustrativa. Após o tratamento de leucemia, confirme com sua equipe médica quais exercícios, cargas e volumes são adequados para sua recuperação. Não treine até a falha.</div>
+</main><footer>ARM TRAINING • 2026</footer>
+<script>
+const days={
+1:{title:"Bíceps e braços",desc:"Fortalecimento leve dos braços.",exercises:[["Rosca direta","1 série","8 repetições","90 segundos"],["Rosca martelo","1 série","8 repetições","90 segundos"],["Flexão de punho sem carga","1 série","10 repetições","90 segundos"]]},
+2:{title:"Recuperação",desc:"Dia reservado para descanso.",rest:true},
+3:{title:"Antebraço e pegada",desc:"Movimentos leves de punho e pegada.",exercises:[["Extensão de punho sem carga","1 série","10 repetições","90 segundos"],["Pronação e supinação","1 série","8 por lado","90 segundos"],["Apertar bola macia","1 série","8 repetições","90 segundos"]]},
+4:{title:"Recuperação",desc:"Deixe os músculos descansarem.",rest:true},
+5:{title:"Fortalecimento geral",desc:"Trabalho leve de costas e braços.",exercises:[["Remada com elástico leve","1 série","8 repetições","90 segundos"],["Rosca direta leve","1 série","8 repetições","90 segundos"],["Movimentos de punho","1 série","8 repetições","90 segundos"]]},
+6:{title:"Recuperação",desc:"Dia de descanso.",rest:true},
+7:{title:"Descanso completo",desc:"Recuperação para a próxima semana.",rest:true}
+};
+function showDay(n,button){
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));button.classList.add("active");
+const day=days[n];let html=`<h1 class="day-title">DIA ${n} • ${day.title}</h1><div class="description">${day.desc}</div>`;
+if(day.rest){html+=`<div class="rest"><div class="emoji">🛌</div><h2>Dia de descanso</h2>Hoje não há exercícios programados. Respeite sua recuperação e descanse.</div>`}
+else{day.exercises.forEach(ex=>{const link="https://www.youtube.com/results?search_query="+encodeURIComponent(ex[0]+" como fazer execução correta");html+=`<div class="card"><h3>${ex[0]}</h3><div class="info"><div><small>SÉRIES</small><strong>${ex[1]}</strong></div><div><small>REPETIÇÕES</small><strong>${ex[2]}</strong></div><div><small>DESCANSO</small><strong>${ex[3]}</strong></div><div><small>INTENSIDADE</small><strong>Leve</strong></div></div><a class="video" href="${link}" target="_blank" rel="noopener noreferrer">▶ VER DEMONSTRAÇÃO NO YOUTUBE</a></div>`})}
+document.getElementById("content").innerHTML=html}
+showDay(1,document.querySelector("nav button"));
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+let deferredPrompt;const installBtn=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display="block"});
+installBtn.addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display="none"});
+window.addEventListener("appinstalled",()=>{installBtn.style.display="none"});
+</script>
+</body></html>
